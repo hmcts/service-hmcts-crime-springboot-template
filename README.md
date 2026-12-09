@@ -68,6 +68,13 @@ Each pattern lives in its own module or folder so you can browse, copy, or cherr
 | Azure Monitor integration | [`azure-monitor-demo`](https://github.com/hmcts/service-hmcts-springboot-demo/tree/azure-monitor-demo) |
 | Audit filter | [`audit-filter-demo`](https://github.com/hmcts/service-hmcts-springboot-demo/tree/audit-filter-demo) |
 | Audit filter (Logback) | [`audit-filter-logback-demo`](https://github.com/hmcts/service-hmcts-springboot-demo/tree/audit-filter-logback-demo) |
+| Correlation ID tracing (built in, see below) | [`correlation-id-demo`](https://github.com/hmcts/service-hmcts-springboot-demo/tree/main/correlation-id-demo) |
+
+#### Correlation ID tracing
+
+This template already carries it, so a new service follows the rule from its first commit. `TracingFilter` reads `X-Correlation-Id`, puts it in MDC and echoes it on the response, errors included; `OutboundTracingInterceptor` sends it on every call made through the `RestClient` bean in `AppConfig`; `CorrelationId` holds the rule the value must meet, which is 32 to 64 characters of letters, digits, `.`, `_` or `-`.
+
+Register the interceptor on any further `RestClient` or `RestTemplate` bean you add, and declare `X-Correlation-Id` in your OpenAPI spec as an optional request header and a header on every response, typed as a string with that pattern rather than `format: uuid`. The rule and the spec block to copy are on [Tracing](https://hmcts.atlassian.net/wiki/spaces/AMP/pages/407765125).
 
 ### Azure
 | Demo | Branch |
