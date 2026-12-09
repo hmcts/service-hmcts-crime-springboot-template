@@ -16,6 +16,7 @@ public class TracingTestEndpoints {
     public static final String PING = "/test/ping";
     public static final String ECHO = "/test/echo";
     public static final String INVALID = "invalid";
+    public static final String VALID = "valid";
 
     @GetMapping(PING)
     public String ping() {
@@ -30,6 +31,6 @@ public class TracingTestEndpoints {
     @GetMapping(ECHO)
     public String echoCorrelationId(final HttpServletRequest request) {
         final String received = request.getHeader(HEADER);
-        return isValid(received) ? received : INVALID;
+        return isValid(received) ? VALID : INVALID;
     }
 }
