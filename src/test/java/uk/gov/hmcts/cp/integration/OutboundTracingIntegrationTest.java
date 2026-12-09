@@ -25,12 +25,16 @@ class OutboundTracingIntegrationTest {
     @Resource
     private RestClient restClient;
 
+    @Resource
+    private TracingTestEndpoints downstream;
+
     @LocalServerPort
     private int port;
 
     @BeforeEach
     void setUp() {
         MDC.clear();
+        downstream.forget();
     }
 
     @AfterEach
@@ -61,9 +65,10 @@ class OutboundTracingIntegrationTest {
     }
 
     private String correlationIdReceivedDownstream() {
-        return restClient.get()
+        restClient.get()
                 .uri("http://localhost:" + port + ECHO)
                 .retrieve()
-                .body(String.class);
+                .toBodilessEntity();
+        return downstream.lastCorrelationId();
     }
 }
