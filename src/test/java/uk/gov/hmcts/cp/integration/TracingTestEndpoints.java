@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import static uk.gov.hmcts.cp.filters.CorrelationId.HEADER;
+import static uk.gov.hmcts.cp.filters.CorrelationId.isValid;
 
 @TestConfiguration
 @RestController
@@ -14,6 +15,7 @@ public class TracingTestEndpoints {
 
     public static final String PING = "/test/ping";
     public static final String ECHO = "/test/echo";
+    public static final String INVALID = "invalid";
 
     @GetMapping(PING)
     public String ping() {
@@ -27,6 +29,7 @@ public class TracingTestEndpoints {
 
     @GetMapping(ECHO)
     public String echoCorrelationId(final HttpServletRequest request) {
-        return request.getHeader(HEADER);
+        final String received = request.getHeader(HEADER);
+        return isValid(received) ? received : INVALID;
     }
 }
